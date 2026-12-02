@@ -145,11 +145,12 @@
     line-height:1.1;
   }
   .home-tagline{
+    text-align:center;
     font-family:'Inter',sans-serif;
     font-size:16.5px;
     color:var(--text-muted);
     line-height:1.7;
-    margin:0 0 24px;
+    margin:0 auto;
     max-width:560px;
   }
 
@@ -158,6 +159,7 @@
     gap:14px;
     flex-wrap:wrap;
     margin-top:8px;
+    justify-content:center;
   }
   .compass a{
     font-size:13.5px;
@@ -214,7 +216,12 @@
   .exp-prose p:last-child{margin-bottom:0;}
 
   /* Gallery / pictures carousel */
-  .carousel{position:relative;max-width:640px;}
+  .carousel{
+    position:relative;
+    max-width:640px;
+    margin:0 auto;
+  }
+
   .carousel-track{
     position:relative;
     aspect-ratio:4/3;
@@ -373,6 +380,94 @@
     margin:0;
   }
 
+  /* Art galleries */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:14px;
+    margin:14px 0 34px;
+  }
+  .gallery-grid.four{
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  }
+  .gallery-item{
+    position:relative;
+    aspect-ratio:1/1;
+    border:1px solid var(--line);
+    border-radius:4px;
+    background:var(--paper-raised);
+    overflow:hidden;
+    padding:0;
+    cursor:zoom-in;
+    display:block;
+    transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .gallery-item:hover,
+  .gallery-item:focus-visible{
+    transform:translateY(-3px);
+    border-color:var(--gold);
+    box-shadow:0 8px 18px rgba(22,35,58,0.14);
+    outline:none;
+  }
+  .gallery-item img{
+    width:100%;height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform .4s ease;
+  }
+  .gallery-item:hover img{transform:scale(1.04);}
+  .gallery-item .g-placeholder{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    color:var(--text-muted);
+    font-size:12.5px;
+    text-align:center;
+    padding:12px;
+    line-height:1.5;
+  }
+  .gallery-item.empty{cursor:default;}
+  .gallery-item.empty:hover{transform:none;box-shadow:none;border-color:var(--line);}
+  .gallery-item .g-badge{
+    position:absolute;left:8px;bottom:8px;
+    font-size:10.5px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    background:var(--ink);
+    color:var(--white);
+    padding:3px 9px;
+    border-radius:10px;
+    z-index:2;
+  }
+  .gallery-item .g-badge.wip{background:var(--gold);color:var(--ink);font-weight:600;}
+
+  /* Lightbox */
+  .lightbox{
+    position:fixed;inset:0;
+    background:rgba(22,35,58,0.92);
+    display:none;
+    align-items:center;justify-content:center;
+    z-index:1000;
+    padding:30px;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox img{
+    max-width:100%;max-height:100%;
+    border-radius:4px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.5);
+  }
+  .lightbox button{
+    position:absolute;
+    background:rgba(255,255,255,0.12);
+    color:#fff;border:none;
+    width:44px;height:44px;border-radius:50%;
+    font-size:22px;cursor:pointer;
+  }
+  .lightbox button:hover{background:rgba(255,255,255,0.25);}
+  .lightbox .lb-close{top:20px;right:20px;}
+  .lightbox .lb-prev{left:20px;top:50%;transform:translateY(-50%);}
+  .lightbox .lb-next{right:20px;top:50%;transform:translateY(-50%);}
+
   @media (max-width:860px){
     .app{flex-direction:column;}
     .sidebar{width:100%;height:auto;position:relative;flex-direction:row;flex-wrap:wrap;padding:20px 24px;align-items:center;}
@@ -380,7 +475,8 @@
     nav{flex-direction:row;flex-wrap:wrap;margin-left:auto;}
     .sidebar-foot{display:none;}
     main{padding:36px 22px 70px;}
-    .about-grid,.skills-layout,.gallery-grid{grid-template-columns:1fr;}
+    .about-grid,.skills-layout{grid-template-columns:1fr;}
+    .gallery-grid,.gallery-grid.four{grid-template-columns:repeat(2,1fr);}
     h1.page-title{font-size:32px;}
     .home-name{font-size:34px;}
   }
@@ -399,9 +495,10 @@
     <nav>
       <a class="nav-link active" data-page="home"><span class="nav-dot"></span>Home</a>
       <a class="nav-link" data-page="about"><span class="nav-dot"></span>About Me</a>
-      <a class="nav-link" data-page="skills"><span class="nav-dot"></span>Skills</a>
+      <a class="nav-link" data-page="skills"><span class="nav-dot"></span>Skills &amp; Resume</a>
       <a class="nav-link" data-page="global"><span class="nav-dot"></span>Global Experiences</a>
       <a class="nav-link" data-page="final"><span class="nav-dot"></span>Final Reflection</a>
+      <a class="nav-link" data-page="art"><span class="nav-dot"></span>My Art</a>
     </nav>
     <div class="sidebar-foot">Janelle Whiteside<br>Computer Engineering, University of Florida</div>
   </aside>
@@ -412,31 +509,33 @@
     <section class="page visible" id="page-home">
       <div class="eyebrow">Welcome</div>
       <div class="hero">
-        <h1 class="home-name">Janelle Whiteside</h1>
+        <h1 style="text-align: center;" class="home-name">Janelle Whiteside</h1>
         <p class="home-tagline">Computer Engineer building a career in embedded aerospace systems shaped by an art minor, campus leadership, and six weeks studying engineering and sustainability abroad in Germany.</p>
         <div class="compass">
           <a data-page="about">About Me →</a>
           <a data-page="skills">Skills &amp; Resume →</a>
           <a data-page="global">Global Experiences →</a>
+          <a data-page="final">Final Reflection →</a>
+          <a data-page="art">My Art →</a>
         </div>
       </div>
 
       <div class="divider"></div>
 
-      <h3 class="section-label" style="margin-bottom:18px;">A Few Pictures</h3>
+      <h3 class="section-label" style="text-align:center;margin-bottom:18px;">A Few Pictures</h3>
             <div class="carousel" id="home-carousel">
         <div class="carousel-track">
-          <div class="carousel-slide active"><img src="IMG_0007.jpeg" alt="Janelle Whiteside"></div>
-          <div class="carousel-slide"><img src="IMG_0069.jpeg" alt="Janelle Whiteside"></div>
-          <div class="carousel-slide"><img src="IMG_0132.jpeg" alt="Janelle Whiteside"></div>
-          <div class="carousel-slide"><img src="IMG_0910.jpeg" alt="Janelle Whiteside"></div>
-          <div class="carousel-slide"><img src="IMG_0991.jpeg" alt="Janelle Whiteside"></div>
+          <div class="carousel-slide active"><img src="Germany\IMG_0007.jpeg" alt="Janelle Whiteside"></div>
+          <div class="carousel-slide"><img src="Germany\IMG_0069.jpeg" alt="Janelle Whiteside"></div>
+          <div class="carousel-slide"><img src="Germany\IMG_0132.jpeg" alt="Janelle Whiteside"></div>
+          <div class="carousel-slide"><img src="Germany\IMG_0910.jpeg" alt="Janelle Whiteside"></div>
+          <div class="carousel-slide"><img src="Germany\IMG_0991.jpeg" alt="Janelle Whiteside"></div>
           <!-- <div class="carousel-slide"><img src="IMG_1204.jpeg" alt="Janelle Whiteside"></div> --> 
            <!-- have to figure out how to recenter this photo so its not cut off-->
-          <div class="carousel-slide"><img src="IMG_1368.jpeg" alt="Janelle Whiteside"></div>
-          <div class="carousel-slide"><img src="IMG_1526.jpeg" alt="Janelle Whiteside"></div>
-          <div class="carousel-slide"><img src="IMG_1571.jpeg" alt="Janelle Whiteside"></div>
-          <div class="carousel-slide"><img src="IMG_1743.jpeg" alt="Janelle Whiteside"></div>
+          <div class="carousel-slide"><img src="Germany\IMG_1368.jpeg" alt="Janelle Whiteside"></div>
+          <div class="carousel-slide"><img src="Germany\IMG_1526.jpeg" alt="Janelle Whiteside"></div>
+          <div class="carousel-slide"><img src="Germany\IMG_1571.jpeg" alt="Janelle Whiteside"></div>
+          <div class="carousel-slide"><img src="Germany\IMG_1743.jpeg" alt="Janelle Whiteside"></div>
         </div>
         <div class="carousel-dots" id="carousel-dots"></div>
       </div>
@@ -584,7 +683,7 @@
     <section class="page" id="page-final">
       <div class="eyebrow">Page 05</div>
       <h1 class="page-title">Final Reflection</h1>
-      <p class="page-sub">A finishing note on my journey</p>
+      <p class="page-sub">My work to date</p>
 
       <div class="exp-section">
         <div class="exp-head"><span class="exp-badge" style="color:var(--gold);border-color:var(--gold);">Reflection</span><h3>Final Reflection</h3></div>
@@ -605,11 +704,64 @@
       </div>
     </section>
 
+    <!-- ART -->
+    <section class="page" id="page-art">
+      <div class="eyebrow">Page 06</div>
+      <h1 class="page-title">My Artwork</h1>
+      <p class="page-sub">My art to date</p>
+
+      <div class="exp-section">
+        <div class="exp-head"><span class="exp-badge" style="color:var(--gold);border-color:var(--gold);">Fall 26</span><h3>Senior Studio - Making and Meaning</h3></div>
+        <p>I wanted a piece of my culture woven into my everyday space without feeling like a souvenir. This project centers on a coffee table carved with Gye Nyame, an Akan symbol meaning "except God." I wore it for years before understanding it, and it became my relationship to Ghanaian culture. Two tones separate symbol from negative space, keeping the carving visible yet functional. Two intertwined spiral columns evoke the two halves of my heritage dancing together. Cups and plates balancing materials that almost clash</p>
+        <div class="gallery-grid" id="senior-gallery">
+            <div class="gallery-item"><img src="Art/Senior/IMG_4602.jpeg" alt="Senior Studio" onerror="this.style.display='none'"></div>
+            <div class="gallery-item"><img src="Art/Senior/IMG_4606.jpeg" alt="Senior Studio" onerror="this.style.display='none'"></div>
+            <div class="gallery-item"><img src="Art/Senior/IMG_4600.jpeg" alt="Senior Studio" onerror="this.style.display='none'"></div>
+            <div class="gallery-item"><img src="Art/Senior/IMG_4601.jpeg" alt="Senior Studio" onerror="this.style.display='none'"></div>
+          </div>
+        </div>
+
+        <div class="exp-head"><span class="exp-badge" style="color:var(--gold);border-color:var(--gold);">Fall 26</span><h3>Ceramics: 3D Concepts</h3></div>
+        <div class="gallery-grid four" id="3D-gallery">
+          <div class="gallery-item"><img src="Art/3D/IMG_3799.jpeg" alt="3D Concepts" onerror="this.style.display='none'"></div>
+          <div class="gallery-item"><img src="Art/3D/IMG_3801.jpeg" alt="3D Concepts" onerror="this.style.display='none'"></div>
+          <div class="gallery-item"><img src="Art/3D/IMG_3802.jpeg" alt="3D Concepts" onerror="this.style.display='none'"></div>
+        </div>
+        
+        <div class="exp-head"><span class="exp-badge" style="color:var(--gold);border-color:var(--gold);">Summer 25 </span><h3>Space Studio</h3></div>
+        <div class="exp-prose">
+        <p> This project using wood and ceramic materials to create a sculpture piece that explores the work of Antoni Gaudí and Akan symbolism </p>
+        <div class="gallery-grid" id="space-gallery">
+          <div class="gallery-item"><img src="Art/Space/P1350194.JPG" alt="Space Studio project 1" onerror="this.style.display='none'"></div>
+          <div class="gallery-item"><img src="Art/Space/P1350185.JPG" alt="Space Studio project 2" onerror="this.style.display='none'"></div>
+          <div class="gallery-item"><img src="Art/Space/P1350186.JPG" alt="Space Studio project 3" onerror="this.style.display='none'"></div>
+          <div class="gallery-item"><img src="Art/Space/P1350154.JPG" alt="Space Studio project 4" onerror="this.style.display='none'"></div>
+          <div class="gallery-item"><img src="Art/Space/P1350407.JPG" alt="Space Studio project 5" onerror="this.style.display='none'"></div>
+          <div class="gallery-item"><img src="Art/Space/P1350410.JPG" alt="Space Studio project 6" onerror="this.style.display='none'"></div>
+          <div class="gallery-item"><img src="Art/Space/P1350415.JPG" alt="Space Studio project 7" onerror="this.style.display='none'"></div>
+          <div class="gallery-item"><img src="Art/Space/P1350416.JPG" alt="Space Studio project 8" onerror="this.style.display='none'"></div>
+          <div class="gallery-item"><img src="Art/Space/P1350417.JPG" alt="Space Studio project 9" onerror="this.style.display='none'"></div>
+          <div class="gallery-item"><img src="Art/Space/P1350426.JPG" alt="Space Studio project 10" onerror="this.style.display='none'"></div>
+          <div class="gallery-item"><img src="Art/Space/P1350228.JPG" alt="Space Studio project 11" onerror="this.style.display='none'"></div>
+          <div class="gallery-item"><img src="Art/Space/P1350232.JPG" alt="Space Studio project 12" onerror="this.style.display='none'"></div>
+          <div class="gallery-item"><img src="Art/Space/P1350234.JPG" alt="Space Studio project 13" onerror="this.style.display='none'"></div>
+          <div class="gallery-item"><img src="Art/Space/P1350217.JPG" alt="Space Studio project 14" onerror="this.style.display='none'"></div>
+          <div class="gallery-item"><img src="Art/Space/P1350425.JPG" alt="Space Studio project 15" onerror="this.style.display='none'"></div>
+          <div class="gallery-item"><img src="Art/Space/P1350424.JPG" alt="Space Studio project 16" onerror="this.style.display='none'"></div>
+        </div>
+
+          <!-- <div class="gallery-item">
+            <div class="g-placeholder"><span style="font-size:22px;">&#9633;</span>Photo 4</div>
+            <img src="Art/Senior/photo4.jpeg" alt="Senior project in progress 4" style="position:relative;z-index:1;" onerror="this.style.display='none'">
+            <span class="g-badge wip">Under construction</span> -->
+          </div>
+        </div>
+       
+      </div>
+    </section>
+
   </main>
 </div>
-
-
-
 
 <script>
 (function(){
@@ -629,6 +781,46 @@
     });
   });
 })();
+
+  // ---- Art galleries (click to enlarge) ----
+(function(){
+  const lb = document.createElement('div');
+  lb.className = 'lightbox';
+  lb.innerHTML = '<button class="lb-close" aria-label="Close">&times;</button>' +
+                 '<button class="lb-prev" aria-label="Previous">&#8249;</button>' +
+                 '<img alt="">' +
+                 '<button class="lb-next" aria-label="Next">&#8250;</button>';
+  document.body.appendChild(lb);
+  const lbImg = lb.querySelector('img');
+  let group = [], idx = 0;
+
+  function show(){ lbImg.src = group[idx].src; lbImg.alt = group[idx].alt; }
+  function openLB(items, i){ group = items; idx = i; show(); lb.classList.add('open'); }
+  function step(d){ idx = (idx + d + group.length) % group.length; show(); }
+  function closeLB(){ lb.classList.remove('open'); }
+
+  lb.querySelector('.lb-close').addEventListener('click', closeLB);
+  lb.querySelector('.lb-prev').addEventListener('click', e => { e.stopPropagation(); step(-1); });
+  lb.querySelector('.lb-next').addEventListener('click', e => { e.stopPropagation(); step(1); });
+  lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLB();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+
+  document.querySelectorAll('.gallery-grid').forEach(grid => {
+    const imgs = Array.from(grid.querySelectorAll('img'));
+    imgs.forEach(img => {
+      img.addEventListener('click', () => {
+        const ok = imgs.filter(m => m.naturalWidth > 0);
+        openLB(ok, ok.indexOf(img));
+      });
+    });
+  });
+})();
+
 
   // ---- Home carousel ----
   (function(){
@@ -665,4 +857,4 @@
 </script>
 
 </body>
-</html> 
+</html>
